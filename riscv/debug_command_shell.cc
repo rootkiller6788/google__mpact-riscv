@@ -1453,7 +1453,7 @@ std::string DebugCommandShell::WriteMemory(int core,
   auto value_result = GetValueFromString(core, str_value2, radix);
   if (!value_result.ok()) {
     return absl::StrCat("Error: '", str_value2, "' ",
-                        result.status().message());
+                        value_result.status().message());
   }
   int64_t mem_value = value_result.value();
 

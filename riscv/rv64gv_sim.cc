@@ -224,6 +224,12 @@ int main(int argc, char** argv) {
 
   arg_vec.erase(arg_vec.begin());
 
+  // An executable file to load is required.
+  if (arg_vec.empty()) {
+    std::cerr << "Error: no executable file specified" << std::endl;
+    return -1;
+  }
+
   bool quiet = absl::GetFlag(FLAGS_quiet);
   if (quiet) {
     absl::SetMinLogLevel(absl::LogSeverityAtLeast::kError);

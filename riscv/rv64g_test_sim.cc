@@ -72,6 +72,10 @@ int main(int argc, char** argv) {
     std::cerr << "Only a single input file allowed" << std::endl;
     return -1;
   }
+  if (arg_vec.size() < 2) {
+    std::cerr << "Error: no test executable file specified" << std::endl;
+    return -1;
+  }
   std::string full_file_name = arg_vec[1];
   std::string file_name =
       full_file_name.substr(full_file_name.find_last_of('/') + 1);
